@@ -24,4 +24,33 @@ Then, we go into the properties of the S3 bucket, scroll down, and enable static
 <img width="1999" height="1125" alt="image10" src="https://github.com/user-attachments/assets/8650e2ec-ed1e-4621-9d1e-cce1d332a212" />
 <img width="1999" height="1121" alt="image2" src="https://github.com/user-attachments/assets/aea863a1-52ab-49ef-b94a-80c465547d24" />
 
+Next, we go to the permissions tab, press edit, and add this policy:
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowPublicAccesstoObjects",
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "s3:GetObject",
+            "Resource": "YOUR-BUCKET-ARN/*"
+        }
 
+    ]
+}
+```
+
+YOUR-BUCKET-ARN should be replaced with ARN which is given on the edit bucket policy screen. This policy makes it so that anyone is able to make a get request to our bucket and access the website.
+<img width="1999" height="1125" alt="image7" src="https://github.com/user-attachments/assets/ae12a467-5d8b-472d-9abe-46df9bb00212" />
+<img width="1999" height="1125" alt="image19" src="https://github.com/user-attachments/assets/5f62367e-41f7-4199-97db-4ed6c5ecc0a8" />
+<img width="1999" height="1125" alt="image8" src="https://github.com/user-attachments/assets/5fb0e300-3b2a-452f-abf4-7df91192e6ab" />
+<img width="1999" height="1125" alt="image18" src="https://github.com/user-attachments/assets/131e4e44-cadd-4091-9df8-a082a12d3e51" />
+
+Then, we go back to properties, go to static web hosting, and then click the Bucket website endpoint given there in order to access the website.
+<img width="1999" height="1125" alt="image16" src="https://github.com/user-attachments/assets/9159a5c2-d8bb-453d-b129-5eae6a1b4b10" />
+<img width="1999" height="1125" alt="image21" src="https://github.com/user-attachments/assets/3f7dea8e-764d-423c-9d01-7eceafdd6207" />
+<img width="1999" height="1125" alt="image9" src="https://github.com/user-attachments/assets/2f1d8186-f45f-498f-ad7b-0c59f7703f31" />
+
+Our final URL is:
+http://cs651-group-3-project-1-part-3-automated-ice-truck.s3-website-us-east-1.amazonaws.com/
