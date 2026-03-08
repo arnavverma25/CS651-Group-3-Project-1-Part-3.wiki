@@ -54,3 +54,6 @@ Then, we go back to properties, go to static web hosting, and then click the Buc
 
 Our final URL is:
 http://cs651-group-3-project-1-part-3-automated-ice-truck.s3-website-us-east-1.amazonaws.com/
+
+## Costs
+Since this is hosted in an S3 bucket, we have to pay the storage cost. For an S3 standard, the first 50 TB/ Month is $0.023 per GB. Since our static website content is small, we will not have to pay very much to keep the S3 bucket up. Since this is a website, it will also have to service GET requests to deliver content. For S3 Standard, this is $0.0004 per 1000 GET requests. This means we can service a lot of people at a cheap cost. This data is found at https://aws.amazon.com/s3/pricing/. 
